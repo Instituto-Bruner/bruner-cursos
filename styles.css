@@ -23,10 +23,32 @@
 .card-online{border-color:#d9d0ff;box-shadow:0 12px 34px #4f2bd317}.card-online .card-visual:after{border-color:#d8cbff80}.online-badge{position:absolute;right:15px;bottom:15px;z-index:3;display:flex;align-items:center;gap:9px;padding:9px 13px 9px 10px;border:1px solid #ffffff8a;border-radius:999px;background:linear-gradient(115deg,#5f2eea,#1677ff);color:#fff;box-shadow:0 10px 28px #18045f66,0 0 0 4px #ffffff25;backdrop-filter:blur(7px)}.online-badge>b{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#ff476f;font-size:13px;box-shadow:0 0 0 4px #ffffff2e}.online-badge>span{display:grid;font:900 13px/1 "Manrope";letter-spacing:.12em}.online-badge small{margin-top:4px;color:#dfeaff;font:800 8px/1 "DM Sans";letter-spacing:.2em}.modal-online-badge{right:24px;bottom:24px;padding:12px 17px 12px 12px;transform:scale(1.08);transform-origin:bottom right}.modal-grid-online .modal-visual .course-photo{object-position:center 42%}.online-format{background:linear-gradient(135deg,#f5f0ff,#edf6ff);border-color:#d8ccff}.course-about p{margin-top:10px}.course-axes ol{display:grid;gap:11px;margin:14px 0 0;padding:0;counter-reset:axis;list-style:none}.course-axes li{position:relative;padding:13px 14px 13px 46px;border-radius:11px;background:#f7f5ff;counter-increment:axis}.course-axes li:before{content:counter(axis);position:absolute;left:13px;top:13px;width:23px;height:23px;display:grid;place-items:center;border-radius:7px;background:#5b38d1;color:#fff;font:800 11px "Manrope"}.course-axes li strong,.course-axes li span{display:block}.course-axes li strong{font-size:14px}.course-axes li span{margin-top:3px;color:#526479;font-size:13px;line-height:1.45}.course-results ul{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}.course-results li{position:relative;padding-left:25px;color:#526479}.course-results li:before{content:"✓";position:absolute;left:0;color:#1677ff;font-weight:900}.lead-form label.is-online select{border-color:#b9a8ff;background:linear-gradient(90deg,#f5f1ff,#eef6ff);color:#3d238f;font-weight:800}
 @media(max-width:620px){.online-badge{right:13px;bottom:13px}.modal-online-badge{right:18px;bottom:16px;transform:scale(.96)}.modal-grid-online .modal-visual .course-photo{object-position:center 39%}.course-axes li{padding-right:12px}.course-about h3{font-size:20px}}
 
-/* Encuadre de la fotografía real del curso de muebles. La imagen no se modifica. */
-.card[data-course-id="muebles"] .course-photo{object-position:58% 30%}
-#detail-modal[data-course-id="muebles"] .modal-visual .course-photo{object-position:58% 32%}
-@media(max-width:620px){#detail-modal[data-course-id="muebles"] .modal-visual .course-photo{object-position:58% 29%}}
+/* Encuadre de las prácticas: tarjetas horizontales y fichas verticales. */
+[data-course-id="muebles"]{--foto:68% 0%}
+[data-course-id="instalacion-aire"]{--foto:38% 8%}
+[data-course-id="plomeria"]{--foto:60% 34%}
+[data-course-id="electricista"]{--foto:46% 3%}
+[data-course-id="molderia"]{--foto:53% 40%}
+[data-course-id="reparacion-aire"]{--foto:40% 40%}
+[data-course-id="soldadura"]{--foto:34% 76%}
+[data-course-id="cerrajeria"]{--foto:35% 10%}
+[data-course-id="cat3"]{--foto:50% 11%}
+[data-course-id="impresion3d"]{--foto:62% 94%}
+[data-course-id="microbollos"]{--foto:32% 38%}
+.card-visual .course-photo{object-position:var(--foto,center 48%)}
+.modal-visual.has-photo .course-photo{object-position:var(--foto,center)}
+.modal-visual .course-photo[src^="assets/enero-2027-"]{position:absolute;inset:0}
+@media(min-width:901px){
+  /* Evitar que un panel demasiado alto recorte los lados de las fotos del taller. */
+  #detail-modal:has(.course-photo[src^="assets/enero-2027-"]){--alto-ficha:min(92vh,60vw,640px);height:var(--alto-ficha)}
+  #detail-modal .modal-grid{height:var(--alto-ficha,92vh)}
+  #detail-modal :is(.modal-copy,.modal-visual){height:var(--alto-ficha,92vh)}
+  #detail-modal:has(.course-photo[src^="assets/enero-2027-"]) .modal-grid{grid-template-columns:46% 54%}
+  #detail-modal:has(.course-photo[src^="assets/enero-2027-"]) .modal-close{position:absolute;top:14px;right:14px}
+}
+.card:is([data-course-id="cerrajeria"],[data-course-id="electricista"],[data-course-id="cat3"],[data-course-id="microbollos"],[data-course-id="reparacion-aire"],[data-course-id="instalacion-aire"]) .card-tag{top:auto;bottom:12px}
+.instagram-gallery img:first-child{object-position:center 67%}
+.instagram-gallery img:nth-child(2){object-position:center top}
 
 /* Taller de Globología */
 .card[data-course-id="globologia"] .course-photo{object-position:52% 31%}
